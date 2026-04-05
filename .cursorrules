@@ -1,0 +1,26 @@
+# Finance Backend — AI IDE Rules
+
+You are working on a Node.js + Express v5 + SQLite backend API for a finance dashboard.
+
+## Hard Rules
+- CommonJS only (require/module.exports). No ES modules. No TypeScript.
+- Express v5: wildcard routes use `*path` not `*`.
+- Database: use helpers from src/models/database.js (query, run, getOne). Never raw db calls.
+- No ORM. Raw SQL is intentional.
+- All IDs are UUID v4.
+- All routes must use authenticate middleware. Write routes must use authorize().
+- Run `npm test` after every change. 74 tests must pass.
+
+## Patterns to Follow
+- Route files: authenticate → authorize(roles) → validate(schema) → handler in try/catch
+- Error responses: { error: "message", details: [...] }
+- HTTP codes: 200 ok, 201 created, 400 validation, 401 unauth, 403 forbidden, 404 not found, 409 conflict, 500 server error
+- Soft delete: records use is_deleted flag, users use status='inactive'
+
+## Do Not
+- Add frontend frameworks (React/Vue/Angular)
+- Add ORMs (Sequelize/Prisma/Knex)
+- Add external logging libraries
+- Change port 3000
+- Change demo credentials
+- Break existing API response shapes
